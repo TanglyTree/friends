@@ -51,3 +51,8 @@ install them from their own sources.
 [tools/sanitize_check.py](tools/sanitize_check.py) refuses a commit containing IP addresses, API keys or tokens,
 e-mail addresses, Discord IDs, user-profile paths, or any term in a local, never-committed deny-list (names,
 machine names, account numbers). Run it before every push.
+
+## Licence
+
+Friends' own code and documentation are released under the [MIT License](LICENSE). Third-party projects keep
+their own licences; see [CREDITS.md](CREDITS.md).

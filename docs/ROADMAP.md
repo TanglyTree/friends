@@ -56,5 +56,5 @@ An honest list of what an experienced reviewer would flag today, in priority ord
 - No live money without a separate review.
 
 ## 8. Licence and contribution
-- Choose a licence for Friends' own code, for example MIT or Apache-2.0, before publishing the source.
+- Licence chosen: MIT (see LICENSE).
 - Add CONTRIBUTING.md and a security policy.

@@ -34,3 +34,13 @@ tool output. The defences are structural, not prompt-based.
 - **One machine, one owner.** Anyone with the owner's Discord account or Windows session has full control.
 - **Partly pinned dependencies.** The bridge's `requirements.txt` is not version-pinned, although tools installed later (markitdown, defuddle) are. See [ROADMAP.md](ROADMAP.md).
 - **Prompt-injection defences are layered, not proven.** The structural limits (isolated copies, fixed tools, hash-bound apply) are what actually contain a compromised model.
+
+## Pre-publication scan (December 2026)
+
+Before any source is published, the whole codebase and the bridge's git history were scanned with
+`tools/sanitize_check.py` plus vendor key patterns:
+
+- **Hard-coded secrets:** none found. Keys and tokens are read from hidden prompts or environment variables. `.env.example` holds placeholders only.
+- **Git history:** no key or token patterns found.
+- **Must be parameterised before source release:** the owner's Discord user ID in launcher scripts and connector config; a private-network address in the gateway client; absolute user-profile paths in generated artifacts.
+- **Must be excluded from any source release:** runtime state (conductor inbox, outbox, notifications, connector history, task copies, run evidence). These hold message and user IDs.
