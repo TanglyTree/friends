@@ -27,6 +27,10 @@ Behind that:
 - **Gameplay coaching.** Footage ingest, local speech transcription, HUD reading, heat maps, and rendered strat boards.
 - **Game Guard** pauses AI workloads while the owner is gaming.
 
+## Install
+
+Double-click `installer\Install-Friends.cmd` and tick the parts you want: see [docs/SETUP.md](docs/SETUP.md).
+
 ## Documentation
 
 | Doc | For |

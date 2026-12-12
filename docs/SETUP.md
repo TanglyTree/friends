@@ -4,6 +4,37 @@
 > it is released, this guide documents the exact environment, configuration and order of steps, so you can set up
 > the same platform and follow along when the code lands.
 
+## Quick start: the installer
+
+Download this repository, then **double-click `installer\Install-Friends.cmd`**. A checklist window opens:
+
+| Component | What it installs |
+|---|---|
+| Core (required) | Python 3.12, Git, the folder layout, Discord bot secrets (hidden prompts) and the bridge, once the source is available |
+| Local models | LM Studio |
+| Cloud router | Node.js LTS and OmniRoute (pinned, local folder) |
+| Obsidian tools | Obsidian, your vault folder, and pinned defuddle and markitdown for `!clip` |
+| Gameplay coaching | FFmpeg and the media environment (transcription, OCR, heat maps, strat boards) |
+| Paper trading research | Alpaca **paper** keys (hidden prompts) |
+| Game Guard | The pause-while-gaming scheduled task (needs the source) |
+| MarketNode (Docker) | Docker Desktop |
+
+- **Programs** come from winget, the official Windows package manager.
+- **Python and Node packages** are pinned to exact versions, installed into their own folders, and never installed globally.
+- **Secrets** go only into your user environment variables, never into files.
+- **Re-running** is safe: it repairs what is missing.
+- **Tick "Dry run"** to see what would happen without changing anything.
+
+Command line:
+
+```powershell
+.\installer\Install-Friends.ps1 -Components core,obsidian -Root D:\Friends -Vault D:\Friends\Vault
+.\installer\Install-Friends.ps1 -Components all -DryRun
+.\installer\Install-Friends.ps1 -Uninstall        # removes what it added; keeps your vault and secrets folder
+```
+
+The rest of this guide is the same setup done by hand.
+
 ## 0. What you need
 
 | | Author's setup | Minimum that works |

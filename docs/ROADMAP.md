@@ -9,7 +9,7 @@ An honest list of what an experienced reviewer would flag today, in priority ord
   - Delete the `.bak` sprawl.
   - Add GitHub Actions on Windows: unit tests, the regression suites that need no GPU, and the sanitiser on every push.
 
-## 2. Reproducible install: the selectable installer
+## 2. Reproducible install: the selectable installer (first version shipped: `installer/`)
 - **Today:** setup is a long manual list ([SETUP.md](SETUP.md)), and paths are hard-coded to the author's drives.
 - **Next:**
   - Put every path behind a single config file, with `<FRIENDS_ROOT>` and `<VAULT>` chosen at install time.

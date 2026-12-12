@@ -4,6 +4,7 @@ Checks every text file under the repository for:
 - IPv4 addresses (except loopback, 0.0.0.0, documentation ranges and version-like strings);
 - API keys and tokens (common vendor prefixes, long high-entropy strings);
 - e-mail addresses;
+- invisible Unicode (zero-width, bidi controls, tag characters) that can hide text or watermarks;
 - Discord-style IDs (17-20 digit numbers);
 - Windows user-profile paths;
 - every term in a LOCAL deny-list that is never committed: `.sanitize-denylist` in this folder's parent or
@@ -34,7 +35,8 @@ PATTERNS = {
     "user-path": re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+(?!<|%|Public\b|Default\b)[^\\/\s\"'`]+", re.I),
     "secret-assign": re.compile(r"(?i)\b(password|passwd|secret|token|api_?key)\s*[:=]\s*['\"]?(?![<{$%*])[^\s'\"]{8,}"),
 }
-IPV4 = re.compile(r"(?<![\w.])(\d{1,3}(?:\.\d{1,3}){3})(?![\w.])")
+INVISIBLE = re.compile("[\u00ad\u180e\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff\U000e0000-\U000e007f]")
+IPV4 = re.compile(r"(?<![\w.=@])(\d{1,3}(?:\.\d{1,3}){3})(?![\w.])")
 
 
 def _denylist() -> list[str]:
@@ -82,6 +84,8 @@ def scan(root: Path = ROOT) -> list[tuple[str, int, str, str]]:
                         if kind == "email" and v.lower() in ALLOWED_EMAILS:
                             continue
                         found.append((rel, i, kind, v))
+                if INVISIBLE.search(line):
+                    found.append((rel, i, "invisible-unicode", "U+%04X" % ord(INVISIBLE.search(line).group(0))))
                 for m in IPV4.finditer(line):
                     if _bad_ip(m.group(1)):
                         found.append((rel, i, "ip-address", m.group(1)))
