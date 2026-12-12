@@ -1,0 +1,2 @@
+#!/bin/sh
+python -B tools/sanitize_check.py . || { echo "sanitize_check failed: commit refused"; exit 1; }

@@ -1,0 +1,5 @@
+.sanitize-denylist
+*.local
+__pycache__/
+.venv/
+node_modules/
